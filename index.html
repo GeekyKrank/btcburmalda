@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<title>BTC/USDC · Binance Spot</title>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mview="trade" data-mode="spot">
+<div class="boot" id="bootLoader">
+  <div class="boot-box">
+    <img class="boot-mark" src="img/binance-mark.png" alt="Binance" />
+    <div class="boot-word">BINANCE</div>
+    <div class="boot-bar"><i></i></div>
+    <div class="boot-hint">Загрузка рынка…</div>
+  </div>
+</div>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 15v5h5M20 9V4h-5"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 4v5H4M15 20v-5h5M15 4v5h5M9 20v-5H4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.7v2.1M12 19.2v2.1M4.4 4.4l1.5 1.5M18.1 18.1l1.5 1.5M2.7 12h2.1M19.2 12h2.1M4.4 19.6l1.5-1.5M18.1 5.9l1.5-1.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2.2 2.2 0 004 0"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v13M8 17l-3-3M16 20V7M16 7l3 3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17"/><path d="M10.6 6.2A9.7 9.7 0 0112 6c6 0 9 6 9 6a17 17 0 01-2.7 3.4M6.6 6.9C4.2 8.5 3 12 3 12s3 6 9 6a8.7 8.7 0 004.2-1"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M7 3v3M7 18v3M17 4v4M17 16v4"/><rect x="5" y="6" width="4" height="12" rx=".8"/><rect x="15" y="8" width="4" height="8" rx=".8"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="M3 17l6-7 4 4 8-9"/></symbol>
+  <symbol id="i-bar" viewBox="0 0 24 24"><path d="M6 8v8M4.5 10v4M18 8v8M16.5 10v4M12 5v14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16.5 14.5h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 5-7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 010 3.6h-3a1.8 1.8 0 000 3.6h4"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.5L11 20z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 18L20 6"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="6" r="2"/></symbol>
+  <symbol id="i-hline" viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></symbol>
+  <symbol id="i-fib" viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 19h18"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></symbol>
+  <symbol id="i-ray" viewBox="0 0 24 24"><path d="M4 17L20 7"/><circle cx="4" cy="17" r="2.2"/></symbol>
+  <symbol id="i-vline" viewBox="0 0 24 24"><path d="M12 3v18"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-channel" viewBox="0 0 24 24"><path d="M3 15L19 5M5 19L21 9"/><path d="M4 17l16-10" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19L19 5M11 5h8v8"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.2 3c.8-.8 2-.8 2.8 0l5 5c.8.8.8 2 0 2.8L12 20"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M9 13h6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 2.4 14.6 0 17M12 3.5c-2.4 2.4-2.4 14.6 0 17"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topnav">
+    <a class="bn-logo" href="#"><img class="bn-mark" src="img/binance-mark.png" alt="Binance" /><span class="bn-word">BINANCE</span></a>
+    <nav class="mainnav" id="mainNav">
+      <a href="#" data-nav="buycrypto">Купить криптовалюту</a>
+      <a href="#" data-nav="markets">Рынки</a>
+      <a href="#" data-nav="spot" class="active">Торговля <span class="caret">▾</span></a>
+      <a href="#" data-nav="futures">Фьючерсы <span class="caret">▾</span></a>
+      <a href="#" data-nav="staking">Earn <span class="caret">▾</span></a>
+      <a href="#" data-nav="square">Square <span class="caret">▾</span></a>
+      <a href="#" data-nav="institutional">Institutional <span class="caret">▾</span></a>
+      <a href="#" data-nav="ai">ИИ и не только <span class="caret">▾</span></a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="resetLayoutBtn" title="Сбросить размеры всех панелей"><svg class="ic"><use href="#i-layout"/></svg></button>
+      <button class="icon-btn" id="convertBtn" title="Быстрая конвертация"><svg class="ic"><use href="#i-swap"/></svg></button>
+      <button class="deposit" id="depositBtn">Депозит</button>
+      <div class="pop-wrap">
+        <button class="icon-btn" id="appsBtn" title="Баланс" aria-haspopup="dialog" aria-expanded="false"><svg class="ic"><use href="#i-grid"/></svg></button>
+        <div class="popup apps-menu" id="appsMenu" hidden>
+          <div class="pop-head">Баланс<em>abra_f</em></div>
+          <div class="am-row"><span>Свободно USDC</span><b id="amUsdc">25,000.00</b></div>
+          <div class="am-row"><span>Свободно BTC</span><b id="amBtc">0.000000</b></div>
+          <div class="am-row"><span>Фьючерсный PnL</span><b id="amPnl">0.00</b></div>
+          <div class="am-row"><span>Стоимость портфеля, USDC</span><b id="amTotal">25,000.00</b></div>
+          <div class="am-hint">Скидка 25% на комиссию при наличии BNB</div>
+        </div>
+      </div>
+      <div class="pop-wrap">
+        <button class="icon-btn" id="notifBtn" title="Уведомления"><svg class="ic"><use href="#i-bell"/></svg><i class="dot" id="notifDot" hidden></i></button>
+        <div class="popup notif-menu" id="notifMenu" hidden>
+          <div class="pop-head">Уведомления<em id="notifClear">Очистить</em></div>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </div>
+      <div class="acct">
+        <div class="bal-chip" id="balChip" title="Баланс">
+          <span class="line"><b id="balVal">25,000.00</b><em>USDC</em></span>
+        </div>
+        <div class="pop-wrap">
+          <button class="user-chip" id="userChip" aria-haspopup="dialog" aria-expanded="false">
+            <span class="ava"><img src="ava.jpg" alt="abra_f" /></span>
+            <span class="uname">abra_f</span>
+          </button>
+          <div class="popup profile-menu" id="profileMenu" hidden>
+            <div class="pf-head">
+              <span class="ava"><img src="ava.jpg" alt="" /></span>
+              <div><b>abra_f</b><em>VIP 1</em></div>
+            </div>
+            <div class="pf-total"><span>Стоимость портфеля</span><b id="pfTotal">25,000.00 <em>USDC</em></b></div>
+            <div class="pf-assets" id="pfAssets"></div>
+            <div class="pf-actions">
+              <button data-act="assets"><svg class="ic"><use href="#i-wallet"/></svg>Активы</button>
+              <button data-act="history"><svg class="ic"><use href="#i-clock"/></svg>История</button>
+              <button data-act="theme" id="themeBtn"><svg class="ic"><use href="#i-sun"/></svg><span>Тема</span></button>
+              <button data-act="sound" id="soundBtn"><svg class="ic"><use href="#i-sound"/></svg><span>Звук</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="symbolbar">
+    <div class="sb-main">
+      <div class="pop-wrap">
+        <div class="pair pair-clickable" id="pairSelectorBtn" title="Выбрать торговую пару">
+          <button class="star" id="favBtn" type="button"><svg class="ic"><use href="#i-star"/></svg></button>
+          <span class="coin-ic" id="pairIcon"><img class="coin-logo" src="img/coins/BTC.png" alt="BTC" /></span>
+          <div>
+            <h1><span id="pairName">BTC/USDC</span> <svg class="ic"><use href="#i-chev"/></svg></h1>
+            <span class="sub-line"><span class="sub" id="pairSub">Bitcoin · Spot</span><span class="live-tag" id="liveTag" title="Данные обновляются в реальном времени"><i></i><span>LIVE · 1x</span></span></span>
+          </div>
+        </div>
+        <div class="popup pair-menu" id="pairMenu" hidden>
+          <input id="pairDropSearch" placeholder="Поиск монеты..." />
+          <div class="pair-drop-list" id="pairDropList"></div>
+        </div>
+      </div>
+      <div class="quote">
+        <span class="big" id="lastPrice">104,752.00</span>
+        <span class="sub"><span id="quoteSub">≈ 104,752.00 USDC</span> <span id="priceChg">+2.33%</span></span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="l">Изменение за 24ч</span><span class="v" id="statChg">+2.33%</span></div>
+        <div class="stat"><span class="l">Макс. за 24ч</span><span class="v" id="statHigh">105,429.31</span></div>
+        <div class="stat"><span class="l">Мин. за 24ч</span><span class="v" id="statLow">103,192.98</span></div>
+        <div class="stat"><span class="l">Объем 24ч (<span id="statVolSym">BTC</span>)</span><span class="v" id="statVolC">3,483.14</span></div>
+        <div class="stat"><span class="l">Объем 24ч (USDC)</span><span class="v" id="statVolQ">361,011,832.25</span></div>
+      </div>
+    </div>
+    <div class="sb-tags" id="modeTags">
+      <span class="on" data-mode="spot">Спот</span>
+      <span data-mode="futures">Фьючерсы (Perp)</span>
+      <span class="grow"></span>
+      <span class="tag" id="quickConvertTag">Конвертация</span>
+      <span class="tag" id="feeTag">Комиссия: 0.10%</span>
+      <span class="tag" id="resetZoomTag" title="Сбросить масштаб графика">Сброс зума</span>
+    </div>
+  </div>
+
+  <div class="main">
+    <aside class="panel bookcol" id="bookCol">
+      <div class="panel-head book-head">
+        <h3>Книга ордеров</h3>
+        <div class="book-tools">
+          <select class="book-depth" id="bookDepthSel" title="Группировка цены"></select>
+          <button class="icon-btn" id="bookMoreBtn" title="Настройки стакана">⋯</button>
+        </div>
+      </div>
+      <div class="book-cols"><span>Цена (USDC)</span><span>Сумма <i id="bookSumUnit">(BTC)</i></span><span>Всего</span></div>
+      <div class="book-rows" id="bookRows">
+        <div class="book-side asks" id="asks"></div>
+        <div class="spread">
+          <span class="sp" id="spreadPrice">104,752.00</span>
+          <span class="ar" id="spreadChg">↓</span>
+          <span class="st" id="spreadApprox">≈ 104,752.00</span>
+        </div>
+        <div class="book-side bids" id="bids"></div>
+      </div>
+    </aside>
+    <div class="resizer res-v" id="resBookChart" title="Потяните, чтобы изменить ширину стакана и графика"></div>
+
+    <section class="chartcol" id="chartCol">
+      <div class="panel chartpanel" id="chartPanel">
+        <div class="chart-tabs" id="chartViewTabs">
+          <button class="on" data-cview="candles">График</button>
+          <button data-cview="depth">Глубина</button>
+          <button data-cview="info">Инфо о монете</button>
+          <div class="right">
+            <button class="icon-btn" id="econBtn" title="Экономический календарь"><svg class="ic"><use href="#i-globe"/></svg></button>
+            <button class="icon-btn" id="resetViewBtn" title="Сбросить зум и сдвиг"><svg class="ic"><use href="#i-info"/></svg></button>
+            <button class="icon-btn" id="fsBtn" title="Полный экран"><svg class="ic"><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+        <div class="chart-toolbar" id="chartToolbar">
+          <span class="tflabel">Время</span>
+          <div class="tf" id="tfTabs">
+            <button data-tf="1с">1с</button><button data-tf="15м">15м</button><button data-tf="1ч">1ч</button><button data-tf="4ч" class="on">4ч</button><button data-tf="1д">1д</button><button data-tf="1н">1н</button>
+          </div>
+          <div class="ctypes" id="typeTabs">
+            <button data-type="candle" class="on" title="Свечи"><svg class="ic"><use href="#i-candle"/></svg></button>
+            <button data-type="bar" title="Бары"><svg class="ic"><use href="#i-bar"/></svg></button>
+            <button data-type="line" title="Линия"><svg class="ic"><use href="#i-line"/></svg></button>
+          </div>
+          <div class="spacer"></div>
+        </div>
+        <div class="chart-stage">
+          <div class="drawbar" id="drawBar" title="Инструменты рисования на графике">
+            <button class="on" data-tool="cursor" title="Курсор / Перемещение (V)"><svg class="ic"><use href="#i-cursor"/></svg></button>
+            <button data-tool="trend" title="Линия тренда (T)"><svg class="ic"><use href="#i-trend"/></svg></button>
+            <button data-tool="ray" title="Луч тренда (Y)"><svg class="ic"><use href="#i-ray"/></svg></button>
+            <button data-tool="channel" title="Параллельный канал (C)"><svg class="ic"><use href="#i-channel"/></svg></button>
+            <button data-tool="hline" title="Горизонтальный уровень (H)"><svg class="ic"><use href="#i-hline"/></svg></button>
+            <button data-tool="vline" title="Вертикальная линия (I)"><svg class="ic"><use href="#i-vline"/></svg></button>
+            <button data-tool="arrow" title="Стрелка (W)"><svg class="ic"><use href="#i-arrow"/></svg></button>
+            <button data-tool="rect" title="Зона / Прямоугольник (R)"><svg class="ic"><use href="#i-rect"/></svg></button>
+            <button data-tool="circle" title="Круг / Овал (O)"><svg class="ic"><use href="#i-circle"/></svg></button>
+            <button data-tool="fib" title="Уровни Фибоначчи (F)"><svg class="ic"><use href="#i-fib"/></svg></button>
+            <button data-tool="brush" title="Свободная кисть (B)"><svg class="ic"><use href="#i-pen"/></svg></button>
+            <button data-tool="text" title="Текстовая метка (A)"><svg class="ic"><use href="#i-text"/></svg></button>
+            <button data-tool="eraser" title="Ластик — удалить объект по клику (E)"><svg class="ic"><use href="#i-eraser"/></svg></button>
+            <div class="draw-sep"></div>
+            <input type="color" id="drawColor" value="#fcd535" title="Цвет линии" />
+            <select id="drawWidth" title="Толщина линии">
+              <option value="1.5">1px</option>
+              <option value="2.5" selected>2px</option>
+              <option value="4">4px</option>
+            </select>
+            <button id="drawUndo" title="Отменить последнее (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
+            <button id="drawClear" title="Удалить все рисунки"><svg class="ic"><use href="#i-trash"/></svg></button>
+          </div>
+          <div class="chartwrap" id="chartWrap">
+            <canvas id="chart"></canvas>
+            <div class="coin-info-box" id="coinInfoBox" hidden></div>
+            <div class="tip" id="tip"></div>
+            <div class="dragprice" id="dragPrice" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="resizer res-h" id="resChartForm" title="Потяните, чтобы изменить высоту графика и панели ордеров"></div>
+
+      <div class="panel formpanel" id="formPanel">
+        <div class="form-tabs" id="formTabs">
+          <button class="on" data-view="trade">Спот</button>
+          <button data-view="futures">Фьючерсы</button>
+          <button data-view="staking">Стейкинг</button>
+          <span class="right" id="formFeeLabel">Комиссия 0.1%</span>
+        </div>
+
+        <div class="formbody" id="formBody">
+          <div class="form-top">
+            <div class="ftypes" id="ftypes">
+              <button class="on" data-otype="limit">Лимит</button><button data-otype="market">Маркет</button><button data-otype="stop">Стоп-лимит</button>
+            </div>
+            <div class="lev-wrap" id="levWrap" hidden>
+              <span>Плечо:</span>
+              <button class="lev-btn" id="levBtn">10x</button>
+            </div>
+            <span class="bal">Доступно <b id="avblUsdc">25,000.00</b> USDC <span id="spotCoinBalWrap"><b id="avblCoin">0.000000</b> <span id="avblSym">BTC</span></span></span>
+          </div>
+          <div class="forms">
+            <div class="fcol" data-side="buy">
+              <div class="fld"><span class="fl">Цена</span><input id="buyPrice" value="104,752.00" inputmode="decimal" /><span class="fu">USDC</span></div>
+              <div class="fld stopfld"><span class="fl">Стоп</span><input id="buyStop" placeholder="0.00" inputmode="decimal" /><span class="fu">USDC</span></div>
+              <div class="fld"><span class="fl">Сумма</span><input id="buyAmount" placeholder="0.00000" inputmode="decimal" /><span class="fu" id="buyAmtUnit">BTC</span></div>
+              <div class="pct">
+                <input type="range" class="range" id="buySlider" min="0" max="100" value="0" />
+                <div class="chips" data-for="buy"><button data-pct="25">25%</button><button data-pct="50">50%</button><button data-pct="75">75%</button><button data-pct="100">100%</button></div>
+              </div>
+              <div class="fld"><span class="fl" id="buyTotalLbl">Всего</span><input id="buyTotal" placeholder="0.00" readonly /><span class="fu">USDC</span></div>
+              <button class="act buy" id="buyBtn">Купить BTC</button>
+            </div>
+            <div class="fcol" data-side="sell">
+              <div class="fld"><span class="fl">Цена</span><input id="sellPrice" value="104,752.00" inputmode="decimal" /><span class="fu">USDC</span></div>
+              <div class="fld stopfld"><span class="fl">Стоп</span><input id="sellStop" placeholder="0.00" inputmode="decimal" /><span class="fu">USDC</span></div>
+              <div class="fld"><span class="fl">Сумма</span><input id="sellAmount" placeholder="0.00000" inputmode="decimal" /><span class="fu" id="sellAmtUnit">BTC</span></div>
+              <div class="pct">
+                <input type="range" class="range" id="sellSlider" min="0" max="100" value="0" />
+                <div class="chips" data-for="sell"><button data-pct="25">25%</button><button data-pct="50">50%</button><button data-pct="75">75%</button><button data-pct="100">100%</button></div>
+              </div>
+              <div class="fld"><span class="fl" id="sellTotalLbl">Всего</span><input id="sellTotal" placeholder="0.00" readonly /><span class="fu">USDC</span></div>
+              <button class="act sell" id="sellBtn">Продать BTC</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="staking" id="stakingPanel" hidden>
+          <div class="stake-form">
+            <div class="plans" id="plans">
+              <button class="on" data-apy="4.5" data-days="0" data-name="Flexible">Flexible <b>4.5%</b></button>
+              <button data-apy="8" data-days="30" data-name="30 дней">30 дней <b>8%</b></button>
+              <button data-apy="12" data-days="90" data-name="90 дней">90 дней <b>12%</b></button>
+            </div>
+            <div class="stake-input">
+              <input id="stakeAmount" placeholder="0.00" inputmode="decimal" />
+              <span class="u">USDC</span>
+              <button class="mini" id="stakeMax">MAX</button>
+              <button class="stake-btn" id="stakeBtn">Стейк</button>
+            </div>
+            <div class="stake-hint">Доход капает каждую секунду · свободно <b id="stakeBal">25,000.00</b> USDC</div>
+            <label class="stake-auto"><input type="checkbox" id="stakeAuto" /> <span>Автопродление плана · в демо 1 день = 1 минута</span></label>
+            <div class="stake-stats">
+              <div><span>Всего в стейке</span><b id="stakeTotal">0.00</b></div>
+              <div><span>Доход</span><b id="stakeEarn">0.0000</b></div>
+              <div><span>Средняя ставка</span><b id="stakeApy">—</b></div>
+            </div>
+          </div>
+          <div class="stake-list">
+            <div class="stake-cols"><span>План</span><span>Сумма</span><span>Доход</span><span>Статус</span><span></span></div>
+            <div class="stake-rows" id="stakeRows"></div>
+          </div>
+        </div>
+      </div>
+      <div class="resizer res-h" id="resFormOrders" title="Потяните, чтобы изменить высоту формы и таблицы позиций"></div>
+
+      <div class="panel orderspanel" id="ordersPanel">
+        <div class="orders-head">
+          <div class="orders-tabs" id="ordersTabs">
+            <button data-otab="positions">Позиции <b id="posCount" hidden>0</b></button>
+            <button class="on" data-otab="open">Открытые ордера <b id="openCount" hidden>0</b></button>
+            <button data-otab="history">История ордеров</button>
+            <button data-otab="fills">Мои сделки</button>
+            <button data-otab="assets">Активы (PnL)</button>
+          </div>
+          <button class="icon-btn chev" id="ordersChev" title="Свернуть"><svg class="ic"><use href="#i-chev"/></svg></button>
+        </div>
+        <div class="orders-body" id="ordersBody"></div>
+      </div>
+    </section>
+    <div class="resizer res-v" id="resChartWatch" title="Потяните, чтобы изменить ширину графика и списка монет"></div>
+
+    <aside class="watchcol" id="watchCol">
+      <div class="panel watchpanel" id="watchPanel">
+        <label class="watch-search">
+          <svg class="ic" style="width:13px;height:13px"><use href="#i-search"/></svg>
+          <input id="watchSearch" placeholder="Поиск" />
+        </label>
+        <div class="watch-tabs" id="watchTabs">
+          <button class="on" data-wfilter="all">Все</button><button data-wfilter="fav">Избранное</button><button data-wfilter="hot">Топ-5</button><button data-wfilter="sol">Sol</button>
+        </div>
+        <div class="qtabs" id="qtabs">
+          <button class="on" data-q="USDC">USDC</button><button data-q="ALTS">ALTS</button>
+        </div>
+        <div class="watch-cols"><span>Имя</span><span>Цена</span><span>24ч</span></div>
+        <div class="watch-rows" id="watchRows"></div>
+      </div>
+      <div class="resizer res-h" id="resWatchTrades" title="Потяните, чтобы изменить высоту списка монет и ленты сделок"></div>
+
+      <div class="panel tradespanel" id="tradesPanel">
+        <div class="trades-tabs" id="rightTradesTabs">
+          <button class="on" data-rtab="market">Сделки на рынке</button>
+          <button data-rtab="mine">Мои сделки</button>
+          <span class="grow"></span>
+        </div>
+        <div class="trades-cols"><span>Цена (USDC)</span><span>Количество</span><span>Время</span></div>
+        <div class="trades-rows" id="trades"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="tickerstrip" title="Курсы обновляются в реальном времени">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <nav class="mobilenav" id="mobileNav">
+    <button class="on" data-mview="trade"><svg class="ic"><use href="#i-chart"/></svg><span>Торговля</span></button>
+    <button data-mview="book"><svg class="ic"><use href="#i-book"/></svg><span>Стакан</span></button>
+    <button data-mview="orders"><svg class="ic"><use href="#i-list"/></svg><span>Ордера</span></button>
+    <button data-mview="staking"><svg class="ic"><use href="#i-coin"/></svg><span>Стейкинг</span></button>
+    <button data-mview="assets"><svg class="ic"><use href="#i-wallet"/></svg><span>Активы</span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h3 id="modalTitle">Депозит</h3><button class="icon-btn" id="modalClose"><svg class="ic"><use href="#i-close"/></svg></button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
